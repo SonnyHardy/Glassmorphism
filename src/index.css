@@ -1,5 +1,202 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
+@custom-variant dark (&:is(.dark *));
+
+/* Global tokens for the ShadCN-based Design System (Glassmorphism Black/Yellow) */
 :root {
+  /* Radii */
+  --radius: 0.625rem;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
 
+  /* Colors */
+  --background: #030305;                 /* main background */
+  --foreground: #E6E6E6;                 /* on-surface text */
+  --card: rgba(255,255,255,0.02);        /* subtle card */
+  --card-foreground: #E6E6E6;
+  --popover: rgba(255,255,255,0.02);
+  --popover-foreground: #E6E6E6;
+
+  --primary: #FFD60A;
+  --primary-600: #FFCF00;
+  --primary-foreground: #0b0b0b;
+
+  --secondary: rgba(255,255,255,0.04);
+  --secondary-foreground: #E6E6E6;
+
+  --muted: #A9A9A9;
+  --muted-foreground: #A9A9A9;
+
+  --accent: rgba(255,214,10,0.06);
+  --accent-foreground: #E6E6E6;
+
+  --destructive: #FF5252;
+
+  --border: rgba(255,255,255,0.06);
+  --input: rgba(255,255,255,0.03);
+  --ring: rgba(255,214,10,0.18);
+
+  /* Glass */
+  --glass-blur: 12px;
+  --glass-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  --glass-accent: rgba(255,214,10,0.06);
+
+  /* Charts / misc */
+  --chart-1: #FFD60A;
+  --chart-2: #FFCF00;
+  --chart-3: #E6E6E6;
+  --chart-4: #3DDC84;
+  --chart-5: #FF5252;
+
+  /* Sidebar / nav */
+  --sidebar: rgba(255,255,255,0.02);
+  --sidebar-foreground: #E6E6E6;
+  --sidebar-primary: #FFD60A;
+  --sidebar-primary-foreground: #0b0b0b;
+  --sidebar-border: rgba(255,255,255,0.04);
+  --sidebar-ring: rgba(255,214,10,0.12);
+
+  /* Typography */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system;
+  --type-h1: 32px;
+  --type-h2: 24px;
+  --type-body: 16px;
+  --type-sm: 14px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+
+  /* Motion */
+  --motion-fast: 120ms;
+  --motion-base: 240ms;
+  --motion-ease: cubic-bezier(.2,.9,.2,1);
+}
+
+/* Optional .light override if you want a light mode; keep parity if needed */
+.light {
+  /* mirror dark tokens (or provide a light palette if desired) */
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --primary: #FFB800;
+  --primary-600: #FFA500;
+  --primary-foreground: #0b0b0b;
+  --border: rgba(15,23,42,0.06);
+  --input: rgba(15,23,42,0.04);
+  --ring: rgba(255,184,0,0.12);
+}
+
+/* Shadcn / Tailwind token mapping layer (keeps rest of token names used by components) */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+}
+
+/* Keep dark class if your app toggles it; but main design is dark-by-default */
+.dark {
+  --background: #030305;
+  --foreground: #E6E6E6;
+  --card: rgba(255,255,255,0.02);
+  --card-foreground: #E6E6E6;
+  --popover: rgba(255,255,255,0.02);
+  --popover-foreground: #E6E6E6;
+
+  --primary: #FFD60A;
+  --primary-600: #FFCF00;
+  --primary-foreground: #0b0b0b;
+
+  --secondary: rgba(255,255,255,0.04);
+  --secondary-foreground: #E6E6E6;
+
+  --muted: #A9A9A9;
+  --muted-foreground: #A9A9A9;
+
+  --border: rgba(255,255,255,0.06);
+  --input: rgba(255,255,255,0.03);
+  --ring: rgba(255,214,10,0.18);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-[var(--color-background)] text-[var(--color-foreground)] font-sans;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Glass card helper class for shadcn components */
+  .glass-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border: 1px solid var(--color-border);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    box-shadow: var(--glass-shadow);
+    border-radius: var(--radius-lg);
+    color: var(--card-foreground);
+  }
+
+  /* Focus visible consistent ring */
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--ring);
+  }
+
+  /* Button primary override helper (applies to shadcn btn classes via css vars) */
+  .btn-primary, .btn[data-variant="primary"] {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+    border-radius: var(--radius-md);
+    transition: transform var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease);
+  }
+  .btn-primary:hover, .btn[data-variant="primary"]:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 30px rgba(255,214,10,0.08);
+  }
+
+  /* Input focus glass glow */
+  .input:focus {
+    box-shadow: 0 0 0 4px var(--ring), inset 0 1px 0 rgba(255,255,255,0.02);
+    border-color: var(--color-primary);
+  }
 }
