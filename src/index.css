@@ -1,6 +1,130 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
-:root {
+@plugin "daisyui/theme" {
+  name: "glassmorphism";
+  default: true;
+  prefersdark: false;
+  color-scheme: dark;
 
+  --color-base-100: #030305;
+  --color-base-200: #0a0a0c;
+  --color-base-300: #121214;
+  --color-base-content: #E6E6E6;
+  --color-primary: #FFD60A;
+  --color-primary-content: #0b0b0b;
+  --color-secondary: #A9A9A9;
+  --color-secondary-content: #0b0b0b;
+  --color-accent: #FFD60A;
+  --color-accent-content: #0b0b0b;
+  --color-neutral: #1a1a1c;
+  --color-neutral-content: #E6E6E6;
+  --color-info: #3ABFF8;
+  --color-info-content: #0b0b0b;
+  --color-success: #3DDC84;
+  --color-success-content: #0b0b0b;
+  --color-warning: #FBBD23;
+  --color-warning-content: #0b0b0b;
+  --color-error: #FF5252;
+  --color-error-content: #0b0b0b;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+
+  --border: 1px;
+
+  --depth: 1;
+  --noise: 0;
+}
+
+:root {
+  /* Colors */
+  --color-bg: #030305;
+  --color-surface: rgba(255, 255, 255, 0.03);
+  --color-glass-bg: rgba(255, 255, 255, 0.04);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+
+  --color-primary: #FFD60A;
+  --color-primary-600: #FFCF00;
+  --color-on-primary: #0b0b0b;
+
+  --color-text: #E6E6E6;
+  --color-muted: #A9A9A9;
+
+  --color-danger: #FF5252;
+  --color-success: #3DDC84;
+
+  /* Glass Effects */
+  --glass-blur: 12px;
+  --glass-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+  --glass-accent: rgba(255, 214, 10, 0.06);
+
+  /* Typography */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system;
+  --type-h1: 32px;
+  --type-h2: 24px;
+  --type-body: 16px;
+  --type-sm: 14px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Z-index */
+  --z-modal: 1000;
+  --z-toast: 1100;
+
+  /* Motion */
+  --motion-fast: 120ms;
+  --motion-base: 240ms;
+  --motion-ease: cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Glass morphism utilities */
+.glass-surface {
+  background: var(--color-glass-bg);
+  border: 1px solid var(--color-glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  box-shadow: var(--glass-shadow);
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Smooth transitions */
+* {
+  transition-timing-function: var(--motion-ease);
 }
